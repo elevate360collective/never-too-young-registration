@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Never Too Young Registration</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Private enrollment page for families selected for the Never Too Young™ January 2027 Founding Young Authors Cohort.">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111111'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='36' fill='%23C5A572'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap">
+<style>
+/* ==========================================================================
+   NEVER TOO YOUNG™ | Founding Cohort Registration
+   Layout: black hero with a "book jacket" mock, ivory/white information
+   sections, one dark enrollment section. Serif headlines, sans for everything
+   practical. A single deliberate look, so colors are fixed on purpose.
+   ========================================================================== */
+:root {
+  --black: #111111;
+  --charcoal: #292929;
+  --gold: #C5A572;
+  --ivory: #F7F5F0;
+  --white: #FFFFFF;
+  --gold-ink: #7A5C22;               /* darker gold for small text on light grounds (AA) */
+  --ink: #111111;
+  --ink-soft: #4b4b4b;
+  --soft-on-dark: rgba(247, 245, 240, 0.76);
+  --line: rgba(17, 17, 17, 0.14);
+  --line-dark: rgba(197, 165, 114, 0.32);
+
+  --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  --t-body: 1.0625rem;
+  --t-lg: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+  --t-h2: clamp(2rem, 1.5rem + 2.2vw, 3.3rem);
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+  --section: clamp(3rem, 6vw, 5rem);
+  --wrap: 70rem;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 4.5rem; }
+body {
+  margin: 0; background: var(--ivory); color: var(--ink);
+  font-family: var(--sans); font-size: var(--t-body); line-height: 1.6; overflow-x: hidden;
+}
+img, svg { max-width: 100%; display: block; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2 { font-family: var(--serif); font-weight: 360; line-height: 1.06; letter-spacing: -0.02em; text-wrap: balance; }
+h2 { font-size: var(--t-h2); }
+p { text-wrap: pretty; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--gold-ink); outline-offset: 3px; }
+.hero :focus-visible, .on-dark :focus-visible, .dock :focus-visible, .footer :focus-visible { outline-color: var(--gold); }
+
+.wrap {
+  width: 100%; max-width: calc(var(--wrap) + 2 * var(--gutter)); margin-inline: auto;
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+}
+.section { padding-block: var(--section); }
+.s-ivory { background: var(--ivory); }
+.s-white { background: var(--white); }
+.on-dark { background: var(--black); color: var(--ivory); }
+.split { display: grid; gap: 1.75rem 4rem; }
+@media (min-width: 56rem) { .split { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: start; } }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 3.5rem; padding: 0.9rem 2.1rem;
+  font-family: var(--sans); font-size: 0.86rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  text-decoration: none; text-align: center; border: 0; border-radius: 2px; cursor: pointer;
+  background: var(--gold); color: var(--black); transition: background-color 0.2s, transform 0.2s;
+}
+.btn:hover { background: #d4b784; }
+.btn:active { transform: translateY(1px); }
+.btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
+.btn[aria-disabled="true"]:hover { background: var(--gold); }
+@media (max-width: 39.99rem) { .btn--block { width: 100%; } }
+.status { font-size: 0.9rem; color: var(--soft-on-dark); flex-basis: 100%; }
+
+/* Hero */
+.hero {
+  background: var(--black); color: var(--ivory);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 1.1rem);
+}
+.hero__top {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.25rem 1.5rem;
+  padding-bottom: 1.1rem; border-bottom: 1px solid var(--line-dark);
+}
+.wordmark { font-family: var(--serif); font-style: italic; font-size: 1.4rem; }
+.orgs { font-size: 0.82rem; color: var(--soft-on-dark); }
+.hero__grid { display: grid; gap: 2.5rem 4rem; align-items: center; padding-block: clamp(2.25rem, 6vw, 4.75rem) clamp(2.25rem, 5vw, 3.75rem); }
+@media (min-width: 56rem) { .hero__grid { grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.65fr); } }
+.hero h1 { font-size: clamp(2.35rem, 1.2rem + 6vw, 5.5rem); line-height: 0.98; letter-spacing: -0.03em; }
+.hero__sub { font-family: var(--serif); font-size: var(--t-lg); color: var(--gold); margin-top: 1.4rem; line-height: 1.3; max-width: 30rem; }
+.hero__copy { margin-top: 1rem; max-width: 33rem; color: var(--soft-on-dark); font-size: 1.1rem; }
+.hero__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 2rem; }
+.deadline { font-size: 0.95rem; color: var(--ivory); }
+.deadline strong { font-weight: 600; }
+
+/* Jacket: a book cover with room for their name */
+.jacket {
+  position: relative; justify-self: end; width: 100%; max-width: 19rem; aspect-ratio: 3 / 4; padding: 1.6rem 1.5rem 1.5rem 2rem;
+  display: flex; flex-direction: column; justify-content: space-between;
+  background: var(--charcoal); border: 1px solid var(--line-dark);
+}
+.jacket::before { content: ""; position: absolute; left: 0.9rem; top: 0; bottom: 0; width: 1px; background: var(--line-dark); }
+.jacket__brand { font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
+.jacket__title { font-family: var(--serif); font-size: clamp(2.4rem, 4vw, 3.2rem); line-height: 1; letter-spacing: -0.02em; font-weight: 340; }
+.jacket__name { font-family: var(--serif); font-style: italic; font-size: 1.25rem; color: var(--gold); }
+.jacket__line { margin-top: 0.4rem; font-size: 0.72rem; color: var(--soft-on-dark); }
+@media (max-width: 55.99rem) { .jacket { display: none; } }
+
+/* Facts strip */
+.facts { background: var(--charcoal); color: var(--ivory); }
+.facts__list { display: grid; }
+.fact { display: grid; grid-template-columns: 8.75rem minmax(0, 1fr); align-items: baseline; gap: 0.9rem; padding: 0.9rem 0; }
+.fact + .fact { border-top: 1px solid var(--line-dark); }
+.fact__v { order: -1; white-space: nowrap; font-family: var(--serif); font-size: 1.7rem; line-height: 1.1; color: var(--ivory); }
+.fact__l { font-size: 0.95rem; color: var(--soft-on-dark); }
+@media (min-width: 40rem) {
+  .facts__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fact { display: flex; flex-direction: column; gap: 0.15rem; padding: 1.5rem 1.5rem 1.5rem 0; }
+  .fact + .fact { border-top: 0; border-left: 1px solid var(--line-dark); padding-left: 1.75rem; }
+  .fact__v { font-size: 2.2rem; }
+}
+
+/* Hero entrance: the one orchestrated moment */
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.hero [data-rise] { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.hero [data-rise="1"] { animation-delay: 0.05s; }
+.hero [data-rise="2"] { animation-delay: 0.18s; }
+.hero [data-rise="3"] { animation-delay: 0.32s; }
+.hero [data-rise="4"] { animation-delay: 0.46s; }
+
+/* Experience */
+.credits { margin-top: 1.25rem; display: grid; gap: 0.7rem; }
+.credit { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 0.25rem 1rem; align-items: baseline; }
+.credit__k { display: block; font-size: 0.9rem; color: var(--ink-soft); }
+.credit__v { display: block; font-family: var(--serif); font-size: 1.3rem; line-height: 1.25; }
+.credit__v a { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--gold-ink); text-underline-offset: 0.25em; }
+.credit__v img { display: inline-block; height: 1.7rem; width: auto; max-width: 11rem; object-fit: contain; }
+@media (min-width: 40rem) {
+  .credits { display: flex; flex-wrap: wrap; gap: 1rem 0; }
+  .credit { display: block; padding: 0 1.75rem; border-left: 1px solid var(--line); }
+  .credit:first-child { padding-left: 0; border-left: 0; }
+}
+.exp h2 { max-width: 17ch; }
+.components { display: grid; gap: 2rem 2.5rem; margin-top: 2.75rem; }
+@media (min-width: 40rem) { .components { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 60rem) { .components { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.component { padding-top: 1rem; border-top: 2px solid var(--gold); }
+.component h3 { font-size: 1.1rem; font-weight: 600; line-height: 1.3; }
+.component p { margin-top: 0.4rem; color: var(--ink-soft); font-size: 1rem; }
+.notes { margin-top: 3rem; padding-top: 1.75rem; border-top: 1px solid var(--line); display: grid; gap: 1.5rem 3rem; }
+@media (min-width: 56rem) { .notes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.notes dt { font-weight: 600; }
+.notes dd { margin-top: 0.3rem; color: var(--ink-soft); font-size: 1rem; }
+
+/* Dates */
+.schedule { border-top: 1px solid var(--ink); }
+.row { display: grid; gap: 0.2rem 2rem; padding: 1.2rem 0; border-bottom: 1px solid var(--line); }
+@media (min-width: 40rem) { .row { grid-template-columns: 11rem minmax(0, 1fr); align-items: baseline; } }
+.row__k { font-size: 0.92rem; color: var(--ink-soft); }
+.row__k--key { color: var(--ink); font-weight: 600; }
+.row__v { font-family: var(--serif); font-size: clamp(1.3rem, 1.15rem + 0.6vw, 1.6rem); line-height: 1.25; }
+.row__d { font-size: 0.97rem; color: var(--ink-soft); margin-top: 0.15rem; }
+.dates-note { margin-top: 1.25rem; color: var(--ink-soft); font-size: 0.97rem; max-width: 38rem; }
+
+/* Commitment */
+.checklist { border-top: 1px solid var(--ink); }
+.checklist li { position: relative; padding: 1.05rem 0 1.05rem 2.4rem; border-bottom: 1px solid var(--line); }
+.checklist li::before {
+  content: ""; position: absolute; left: 0.15rem; top: 1.3rem; width: 0.95rem; height: 0.5rem;
+  border-left: 2px solid var(--gold-ink); border-bottom: 2px solid var(--gold-ink); transform: rotate(-45deg);
+}
+.checklist small { display: block; margin-top: 0.2rem; font-size: 0.95rem; color: var(--ink-soft); }
+
+/* Enrollment */
+.enroll__top, .enroll__bottom { display: grid; gap: 2.5rem 5rem; }
+@media (min-width: 56rem) { .enroll__top, .enroll__bottom { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: start; } }
+.price { font-family: var(--serif); font-size: clamp(4.5rem, 12vw, 8rem); line-height: 0.9; letter-spacing: -0.04em; color: var(--gold); font-weight: 320; margin-top: 2rem; }
+.price__label { margin-top: 0.7rem; font-size: var(--t-lg); font-family: var(--serif); }
+.includes { margin-top: 1rem; max-width: 34rem; color: var(--soft-on-dark); }
+.steps { counter-reset: step; border-top: 1px solid var(--line-dark); }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); padding: 1.05rem 0; border-bottom: 1px solid var(--line-dark); align-items: baseline; }
+.steps li::before { content: counter(step); font-family: var(--serif); font-size: 1.6rem; color: var(--gold); line-height: 1; }
+.fine { margin-top: 1.1rem; font-size: 0.93rem; color: var(--soft-on-dark); max-width: 36rem; }
+
+.plan-note { margin-top: 1.25rem; max-width: 34rem; color: var(--ivory); }
+.plan-note a { font-weight: 600; text-underline-offset: 0.2em; overflow-wrap: anywhere; }
+.enroll__action { margin-top: 1.75rem; display: flex; flex-direction: column; align-items: flex-start; gap: 0.9rem; }
+.enroll__action .btn { width: 100%; max-width: 26rem; }
+.secure { display: flex; align-items: flex-start; gap: 0.55rem; font-size: 0.93rem; color: var(--soft-on-dark); max-width: 26rem; }
+.secure svg { flex: none; width: 1rem; height: 1rem; color: var(--gold); margin-top: 0.2rem; }
+.enroll .status { margin-top: 0.9rem; }
+.enroll__bottom { margin-top: 3rem; grid-template-columns: 1fr !important; }
+.enroll__bottom .policy { max-width: 46rem; }
+.deadline-copy { margin-top: 2rem; }
+.policy { padding: 1.5rem; background: var(--charcoal); }
+.policy h3 { font-size: 1rem; font-weight: 600; color: var(--gold); }
+.policy p { margin-top: 0.7rem; font-size: 0.97rem; color: var(--ivory); }
+.policy p + p { margin-top: 0.6rem; color: var(--soft-on-dark); }
+.deadline-copy strong { color: var(--gold); font-weight: 600; }
+
+/* FAQ */
+.contact { margin-top: 1.25rem; max-width: 20rem; color: var(--ink-soft); font-size: 1rem; }
+.contact a { color: var(--ink); font-weight: 600; text-underline-offset: 0.2em; overflow-wrap: anywhere; }
+.faq__list { border-top: 1px solid var(--ink); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary {
+  list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem;
+  padding: 1.15rem 0; min-height: 3.4rem; font-weight: 500; font-size: 1.08rem; line-height: 1.35;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: ""; flex: none; width: 0.65rem; height: 0.65rem; border-right: 2px solid var(--gold-ink); border-bottom: 2px solid var(--gold-ink);
+  transform: rotate(45deg) translateY(-2px); transition: transform 0.25s;
+}
+.faq details[open] summary::after { transform: rotate(-135deg); }
+.faq__a { padding: 0 0 1.35rem; max-width: 38rem; color: var(--ink-soft); }
+@keyframes unfold { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.faq details[open] .faq__a { animation: unfold 0.25s ease-out; }
+
+/* Footer */
+.footer { background: var(--black); color: var(--ivory); padding-block: 3rem 2.5rem; border-top: 1px solid var(--line-dark); }
+.footer__sig { font-family: var(--serif); font-style: italic; font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.6rem); line-height: 1.15; letter-spacing: -0.015em; max-width: 24ch; text-wrap: balance; }
+.footer__grid { margin-top: 2.25rem; display: grid; gap: 1.5rem 3rem; font-size: 0.93rem; color: var(--soft-on-dark); }
+@media (min-width: 48rem) { .footer__grid { grid-template-columns: 1.4fr 1fr; } }
+.footer__brand { color: var(--ivory); font-weight: 500; }
+.footer__links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; }
+.footer a { text-underline-offset: 0.25em; }
+.partners-strip { margin-top: 1.75rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 2rem; }
+.partners-strip__k { font-size: 0.85rem; color: var(--soft-on-dark); }
+.partners-strip__items { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 2rem; }
+.partners-strip__items a, .partners-strip__items span { font-family: var(--serif); font-style: italic; font-size: 1.1rem; color: var(--ivory); text-decoration: none; opacity: 0.85; }
+.partners-strip__items a:hover { opacity: 1; }
+.partners-strip img { display: block; height: 1.6rem; width: auto; max-width: 9rem; object-fit: contain; }
+.footer__copy { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--line-dark); font-size: 0.85rem; color: var(--soft-on-dark); }
+@media (max-width: 55.99rem) { .footer { padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px)); } }
+
+/* Dock: slim bar on top for desktop, bottom button on phones. Hidden over hero and enrollment. */
+.dock {
+  position: fixed; left: 0; right: 0; z-index: 50; background: var(--black); color: var(--ivory);
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+  display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+  visibility: hidden; transition: transform 0.35s, visibility 0.35s;
+}
+.dock.is-visible { transform: none; visibility: visible; }
+.dock__name { font-family: var(--serif); font-style: italic; font-size: 1.3rem; }
+.dock__date { font-size: 0.88rem; color: var(--soft-on-dark); margin-left: auto; }
+.dock .btn { min-height: 2.75rem; padding: 0.5rem 1.4rem; }
+@media (min-width: 56rem) {
+  .dock { top: 0; transform: translateY(-110%); padding-top: calc(0.6rem + env(safe-area-inset-top, 0px)); padding-bottom: 0.6rem; border-bottom: 1px solid var(--line-dark); }
+}
+@media (max-width: 55.99rem) {
+  .dock { bottom: 0; transform: translateY(110%); padding-top: 0.7rem; padding-bottom: calc(0.7rem + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line-dark); }
+  .dock__name, .dock__date { display: none; }
+  .dock .btn { width: 100%; min-height: 3.1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ======================================================================
+     CONFIGURATION: THE ONLY SECTION YOU NEED TO EDIT
+     1. Paste your links between the quotes.   2. Save.   3. Redeploy on Netlify.
+     Leave a "PASTE_..." value alone and that item stays safely off.
+     Links must start with https://. Never put Stripe secret keys in this file.
+     ====================================================================== -->
+<script id="site-config">
+const CONFIG = {
+
+  // REGISTRATION LINK. Every "Accept my child's place" button on the page opens this Tally form.
+  // Tally then takes parents on to Stripe for tuition payment. Buttons stay disabled if this is blank or a placeholder.
+  tallyUrl: "https://tally.so/r/GedMxp",
+
+  contactEmail: "PASTE_CONTACT_EMAIL_HERE",
+  contactUrl: "",                         // optional contact page link, "" to skip
+  mainSiteUrl: "PASTE_MAIN_WEBSITE_URL_HERE",
+
+  // Footer links. A link appears only when it has a real https:// address.
+  privacyUrl: "PASTE_PRIVACY_POLICY_URL_HERE",
+  enrollmentTermsUrl: "",
+  publishingAgreementUrl: "",
+  refundPolicyUrl: "",
+
+  tuition: 597,                           // dollars
+  cohortSize: 12,                         // number of founding young authors
+  registrationDeadline: "2026-12-21",     // YYYY-MM-DD
+
+  // Shows "A payment plan is available upon request." in the tuition section. false hides it.
+  paymentPlanOnRequest: true,
+
+  // Optional short summary of material publishing terms (shown before payment). "" hides it.
+  publishingTermsNote: "",
+
+  // PUBLISHING PARTNERS. Use official names only. Leave role, url and logos "" until approved.
+  //   role:      what the partner does for the program, in approved wording. "" shows "Publishing partner".
+  //   url:       the partner's website (https://). "" = no link.
+  //   logo:      logo for the ivory section (https:// or an embedded data:image). "" shows the name as text.
+  //   logoLight: light/white logo for the dark footer. "" shows the name as text.
+  // Set showPartnersInFooter to false to remove the small footer strip.
+  partners: [
+    { name: "Dragonfly", role: "", url: "", logo: "", logoLight: "" },
+    { name: "Veritas",   role: "", url: "", logo: "", logoLight: "" }
+  ],
+  showPartnersInFooter: true
+};
+</script>
+<!-- ===================== END OF CONFIGURATION ===================== -->
+
+<!-- 1. OFFICIAL ACCEPTANCE -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero__top" data-rise="1">
+      <span class="wordmark">Never Too Young&trade;</span>
+      <span class="orgs">An INK &amp; IMPACT&trade; initiative by Elevate 360 Collective</span>
+    </div>
+    <div class="hero__grid">
+      <div>
+        <h1 data-rise="2">Congratulations. You&rsquo;re&nbsp;In.</h1>
+        <p class="hero__sub" data-rise="3">Welcome to the January 2027 Founding Young Authors Cohort.</p>
+        <p class="hero__copy" data-rise="3">Your child has been selected to embark on an extraordinary journey from young storyteller to published author.</p>
+        <div class="hero__cta" data-rise="4">
+          <a class="btn btn--block" role="link" data-tally aria-disabled="true">Accept my child&rsquo;s place</a>
+          <p class="deadline">Registration closes <strong data-fact="deadline-date">December 21, 2026</strong></p>
+        </div>
+      </div>
+      <div class="jacket" aria-hidden="true" data-rise="4">
+        <span class="jacket__brand">Never Too Young&trade;</span>
+        <span class="jacket__title">Their Story.</span>
+        <div>
+          <p class="jacket__name">Your child&rsquo;s name</p>
+          <p class="jacket__line">Founding Young Authors Cohort, 2027</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="facts">
+    <div class="wrap">
+      <dl class="facts__list">
+        <div class="fact"><dt class="fact__l">of live instruction</dt><dd class="fact__v">Four weeks</dd></div>
+        <div class="fact"><dt class="fact__l">Founding Young Authors</dt><dd class="fact__v" data-fact="cohort">12</dd></div>
+        <div class="fact"><dt class="fact__l">Founding Cohort Tuition</dt><dd class="fact__v" data-fact="tuition">$597</dd></div>
+      </dl>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 2. THE YOUNG AUTHOR EXPERIENCE -->
+  <section class="section s-ivory exp" id="experience" aria-labelledby="exp-h">
+    <div class="wrap">
+      <h2 id="exp-h">From Their Story to Their Own Published Book.</h2>
+      <ul class="credits" id="credits">
+        <li class="credit"><span class="credit__k">Publishing mentor</span><span class="credit__v">Trunnis Goggins II</span></li>
+      </ul>
+
+      <ul class="components">
+        <li class="component"><h3>Live Instruction &amp; Mentorship</h3><p>Four live sessions on Zoom with guided story development and mentor support.</p></li>
+        <li class="component"><h3>Manuscript Development &amp; Writing Resources</h3><p>Editorial guidance, plus exercises, worksheets and templates along the way.</p></li>
+        <li class="component"><h3>Professional Book Production &amp; Publishing</h3><p>Support through cover development, manuscript preparation and publication.</p></li>
+        <li class="component"><h3>Personalized Press Release</h3><p>A professionally prepared release celebrating their achievement.</p></li>
+        <li class="component"><h3>Promotional &amp; Media Outreach Support</h3><p>Outreach to share their story with a wider audience. Media coverage is not guaranteed.</p></li>
+        <li class="component"><h3>Author Celebration &amp; Book-Signing Experience</h3><p>A special event recognizing our young authors and their work.</p></li>
+      </ul>
+
+      <dl class="notes">
+        <div><dt>After the four weeks</dt><dd>Professional editing, book production and publication follow the instructional program. Publication timelines are shared as manuscripts progress.</dd></div>
+        <div><dt>Their work stays theirs</dt><dd>Young authors retain ownership of their original work, subject to the publishing agreement.</dd></div>
+        <div><dt>The celebration</dt><dd>Date and location will be set after the instructional program. We will consult participating families and accommodate schedules as much as possible.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 3. IMPORTANT DATES -->
+  <section class="section s-white" id="dates" aria-labelledby="dates-h">
+    <div class="wrap split">
+      <h2 id="dates-h">Mark Your Calendar.</h2>
+      <div>
+        <div class="schedule">
+          <div class="row">
+            <p class="row__k row__k--key">Registration deadline</p>
+            <div><p class="row__v"><time datetime="2026-12-21" data-fact="deadline-long">Monday, December 21, 2026</time></p></div>
+          </div>
+          <div class="row">
+            <p class="row__k">Family orientation</p>
+            <div><p class="row__v"><time datetime="2027-01-08T18:00:00-08:00">Friday, January 8, 2027</time></p><p class="row__d">6:00 PM Pacific</p></div>
+          </div>
+          <div class="row">
+            <p class="row__k">Weekly live sessions</p>
+            <div><p class="row__v">January 10, 17, 24 and 31, 2027</p><p class="row__d">Sundays, 4:00&ndash;4:45 PM Pacific</p></div>
+          </div>
+        </div>
+        <p class="dates-note">All instructional sessions take place live via Zoom. Manuscript deadlines and publishing milestones are shared throughout the program.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. FAMILY COMMITMENT -->
+  <section class="section s-ivory" id="commitment" aria-labelledby="commit-h">
+    <div class="wrap split">
+      <h2 id="commit-h">Great Stories Require Commitment.</h2>
+      <ul class="checklist">
+        <li>Attend orientation and prioritize all four live sessions.</li>
+        <li>Ensure access to Zoom, reliable internet and a suitable learning environment.</li>
+        <li>Support weekly writing activities and manuscript submissions.</li>
+        <li>Encourage your child&rsquo;s authentic voice and ideas.<small>Help with typing and technology is welcome. The story itself must stay their own.</small></li>
+        <li>Complete required program documentation.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. TUITION & SECURE ENROLLMENT -->
+  <section class="section on-dark" id="enroll" aria-labelledby="enroll-h">
+    <div class="wrap">
+      <div class="enroll__top">
+        <div>
+          <h2 id="enroll-h">Their Next Chapter Starts Here.</h2>
+          <p class="price" data-fact="tuition">$597</p>
+          <p class="price__label">Founding Cohort Tuition</p>
+          <p class="includes">Tuition includes live instruction, writing resources, manuscript and publishing support, a personalized press release, promotional support and the author celebration.</p>
+          <p class="plan-note" id="plan-note" hidden>A payment plan is available upon request. Any plan is a commitment to the full tuition. <span id="plan-ask">Reply to your acceptance email to ask.</span></p>
+
+          <div class="enroll__action">
+            <a class="btn" role="link" data-tally aria-disabled="true">Accept my child&rsquo;s place</a>
+            <p class="status" data-tally-status hidden></p>
+            <noscript><p class="status">Please turn on JavaScript to open the registration form.</p></noscript>
+            <p class="secure">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+              <span>The brief parent registration form comes first. Payments are then securely processed through Stripe.</span>
+            </p>
+          </div>
+        </div>
+        <div>
+          <ol class="steps">
+            <li>Complete the parent registration form and acknowledge the enrollment terms.</li>
+            <li>Pay tuition securely through Stripe.</li>
+            <li>Receive official enrollment confirmation and welcome information by email.</li>
+          </ol>
+          <p class="fine">Enrollment is confirmed once your registration form and tuition payment have been verified. Clicking a button does not confirm a place.</p>
+
+          <p class="deadline-copy">Register by <strong data-fact="deadline-date">December 21, 2026</strong>. Cohort placements are limited, and places not secured by the deadline may be offered to another applicant.</p>
+          <p class="fine">Formal publishing agreements, parental consent and media permissions, and other program documents are emailed after your registration and tuition payment are verified. They will not add unexpected financial obligations or materially different program terms.</p>
+          <p class="fine" id="publishing-note" hidden></p>
+        </div>
+      </div>
+
+      <div class="enroll__bottom">
+        <div class="policy">
+          <h3>Enrollment commitment</h3>
+          <p>Due to limited cohort placements and the individualized nature of the publishing experience, tuition payments are final and non-refundable, except where required by applicable law. Cancellations by participating families are not eligible for refunds, except where required by law.</p>
+          <p>Please be sure your family is ready to commit before you register. The registration form asks you to acknowledge these terms before payment.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FAQ -->
+  <section class="section s-white faq" id="faq" aria-labelledby="faq-h">
+    <div class="wrap split">
+      <div>
+        <h2 id="faq-h">Frequently Asked Questions</h2>
+        <p class="contact" id="contact">Another question? Reply to your acceptance email<span id="contact-email-wrap" hidden> or write to <a id="contact-email" href="#"></a></span><span id="contact-url-wrap" hidden>. <a id="contact-url" href="#">Contact the team</a></span>.</p>
+      </div>
+      <div class="faq__list">
+        <details><summary>Is previous writing experience required?</summary><div class="faq__a"><p>No. The program guides young authors through storytelling and manuscript development step by step.</p></div></details>
+        <details><summary>What type of book will my child write?</summary><div class="faq__a"><p>A book inspired by their own life: their experiences, journeys, passions, accomplishments and aspirations. Never Too Young&trade; focuses on personal storytelling.</p></div></details>
+        <details><summary>Can parents help their children?</summary><div class="faq__a"><p>Yes. Parents are encouraged to help with technology, organization, typing and encouragement, while keeping the story, ideas and voice the child&rsquo;s own.</p></div></details>
+        <details><summary>When will the book be published?</summary><div class="faq__a"><p>The four-week program focuses on story and manuscript development. Professional editing, production and publishing follow, and timelines are shared with families as manuscripts progress.</p></div></details>
+        <details><summary>Who owns my child&rsquo;s original work?</summary><div class="faq__a"><p>Young authors retain ownership of their original work. Specific publishing permissions and terms are set out in the publishing agreement.</p></div></details>
+        <details><summary>When and where will the author celebration take place?</summary><div class="faq__a"><p>Details will be determined after the instructional program. Our team will coordinate directly with participating families to find a suitable date and location, making every effort to accommodate our young authors and their families.</p></div></details>
+        <details><summary>What happens after I register?</summary><div class="faq__a"><p>Once your registration and tuition payment are verified, you will receive your official welcome email, important program documents, family orientation information and next steps.</p></div></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="footer__sig">Extraordinary stories aren&rsquo;t reserved for grown-ups.</p>
+    <div class="footer__grid">
+      <p class="footer__brand">Never Too Young&trade; &middot; An INK &amp; IMPACT&trade; initiative by Elevate 360 Collective</p>
+      <div class="footer__links" id="footer-links"></div>
+    </div>
+    <div class="partners-strip" id="partners-strip" hidden>
+      <span class="partners-strip__k">Publishing partners</span>
+      <div class="partners-strip__items"></div>
+    </div>
+    <p class="footer__copy">&copy; <span data-year>2026</span> Elevate 360 Collective. All rights reserved. This page is for families selected for the Founding Young Authors Cohort.</p>
+  </div>
+</footer>
+
+<div class="dock" id="dock" aria-hidden="true">
+  <span class="dock__name">Never Too Young&trade;</span>
+  <span class="dock__date">Registration closes <span data-fact="deadline-date">December 21, 2026</span></span>
+  <a class="btn" role="link" data-tally aria-disabled="true" tabindex="-1">Accept my child&rsquo;s place</a>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var C = CONFIG, doc = document;
+
+  function blank(v) { return typeof v !== 'string' || !v.trim() || /PASTE/i.test(v); }
+  function isHttps(v) { return !blank(v) && /^https:\/\/[^\s]+$/i.test(v.trim()); }
+  function isEmail(v) { return !blank(v) && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); }
+  function money(n) { var x = Number(n); return isFinite(x) ? '$' + x.toLocaleString('en-US') : ''; }
+  function fmt(iso, o) { var d = new Date(iso + 'T12:00:00Z'); if (isNaN(d)) return ''; o.timeZone = 'UTC'; return d.toLocaleDateString('en-US', o); }
+  function all(s) { return Array.prototype.slice.call(doc.querySelectorAll(s)); }
+  function fact(name, text) { if (text) all('[data-fact="' + name + '"]').forEach(function (e) { e.textContent = text; }); }
+  function el(tag, attrs, text) { var n = doc.createElement(tag); for (var k in attrs) n.setAttribute(k, attrs[k]); if (text) n.textContent = text; return n; }
+
+  /* Facts */
+  fact('tuition', money(C.tuition));
+  fact('cohort', C.cohortSize ? String(C.cohortSize) : '');
+  if (C.registrationDeadline) {
+    fact('deadline-date', fmt(C.registrationDeadline, { month: 'long', day: 'numeric', year: 'numeric' }));
+    fact('deadline-long', fmt(C.registrationDeadline, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }));
+    all('time[data-fact="deadline-long"]').forEach(function (t) { t.setAttribute('datetime', C.registrationDeadline); });
+  }
+  fact('year', '');
+  all('[data-year]').forEach(function (e) { e.textContent = String(new Date().getFullYear()); });
+
+  /* Every "Accept my child's place" button opens the one Tally form. Disabled until the link is real. */
+  var tallyOk = isHttps(C.tallyUrl);
+  all('[data-tally]').forEach(function (a) {
+    if (tallyOk) {
+      a.setAttribute('href', C.tallyUrl.trim());
+      a.setAttribute('rel', 'noopener noreferrer');
+      a.removeAttribute('aria-disabled');
+    } else {
+      a.removeAttribute('href');
+      a.setAttribute('aria-disabled', 'true');
+    }
+  });
+  all('[data-tally-status]').forEach(function (n) {
+    n.hidden = tallyOk;
+    if (!tallyOk) n.textContent = 'Registration opens soon. This button will activate once your registration link is ready.';
+  });
+
+  /* Optional publishing terms summary */
+  var pn = doc.getElementById('publishing-note');
+  if (pn && C.publishingTermsNote && C.publishingTermsNote.trim()) { pn.textContent = C.publishingTermsNote.trim(); pn.hidden = false; }
+
+  /* Contact */
+  var emailOk = isEmail(C.contactEmail), urlOk = isHttps(C.contactUrl);
+  if (emailOk) {
+    var ce = doc.getElementById('contact-email');
+    ce.textContent = C.contactEmail.trim(); ce.setAttribute('href', 'mailto:' + C.contactEmail.trim());
+    doc.getElementById('contact-email-wrap').hidden = false;
+  }
+  if (urlOk) {
+    var cu = doc.getElementById('contact-url');
+    cu.setAttribute('href', C.contactUrl.trim()); cu.setAttribute('rel', 'noopener noreferrer');
+    doc.getElementById('contact-url-wrap').hidden = false;
+  }
+
+  /* Payment plan on request */
+  var pnote = doc.getElementById('plan-note');
+  if (pnote && C.paymentPlanOnRequest === true) {
+    pnote.hidden = false;
+    if (emailOk) {
+      var ask = doc.getElementById('plan-ask');
+      ask.textContent = 'Email ';
+      ask.appendChild(el('a', { href: 'mailto:' + C.contactEmail.trim() }, C.contactEmail.trim()));
+      ask.appendChild(doc.createTextNode(' to ask.'));
+    }
+  }
+
+  /* Footer links: real addresses only */
+  var links = doc.getElementById('footer-links');
+  [['Privacy policy', C.privacyUrl], ['Enrollment terms', C.enrollmentTermsUrl], ['Refund and cancellation policy', C.refundPolicyUrl],
+   ['Publishing agreement', C.publishingAgreementUrl], ['Elevate 360 Collective', C.mainSiteUrl]].forEach(function (p) {
+    if (isHttps(p[1])) links.appendChild(el('a', { href: p[1].trim(), rel: 'noopener noreferrer' }, p[0]));
+  });
+  if (emailOk) links.appendChild(el('a', { href: 'mailto:' + C.contactEmail.trim() }, C.contactEmail.trim()));
+
+  /* Publishing partners: mentor credit row and a small footer strip */
+  function imgOk(v) { return isHttps(v) || (!blank(v) && /^data:image\/(png|jpeg|webp|gif|svg\+xml);base64,[A-Za-z0-9+\/=]+$/i.test(v.trim())); }
+  function partnerNode(p, logo) {
+    var inner = imgOk(logo) ? el('img', { src: logo.trim(), alt: p.name.trim(), loading: 'lazy', decoding: 'async' }) : doc.createTextNode(p.name.trim());
+    if (!isHttps(p.url)) return inner;
+    var a = el('a', { href: p.url.trim(), rel: 'noopener noreferrer' });
+    a.appendChild(inner);
+    return a;
+  }
+  var partners = (C.partners || []).filter(function (p) { return p && !blank(p.name); });
+  var credits = doc.getElementById('credits');
+  partners.forEach(function (p) {
+    var li = el('li', { 'class': 'credit' });
+    li.appendChild(el('span', { 'class': 'credit__k' }, blank(p.role) ? 'Publishing partner' : p.role.trim()));
+    var v = el('span', { 'class': 'credit__v' });
+    v.appendChild(partnerNode(p, p.logo));
+    li.appendChild(v);
+    credits.appendChild(li);
+  });
+  var strip = doc.getElementById('partners-strip');
+  if (strip && C.showPartnersInFooter !== false && partners.length) {
+    var holder = strip.querySelector('.partners-strip__items');
+    partners.forEach(function (p) {
+      var node = partnerNode(p, p.logoLight);
+      if (node.nodeType === 3) { var sp = el('span', {}); sp.appendChild(node); node = sp; }
+      holder.appendChild(node);
+    });
+    strip.hidden = false;
+  }
+
+  /* Sticky enroll button: hidden over the hero and the enrollment section */
+  var dock = doc.getElementById('dock'), hero = doc.getElementById('top'), enroll = doc.getElementById('enroll');
+  if (dock && 'IntersectionObserver' in window) {
+    var seen = { hero: true, enroll: false }, dl = dock.querySelector('a');
+    var upd = function () {
+      var show = !seen.hero && !seen.enroll;
+      dock.classList.toggle('is-visible', show);
+      dock.setAttribute('aria-hidden', show ? 'false' : 'true');
+      dl.setAttribute('tabindex', show ? '0' : '-1');
+    };
+    new IntersectionObserver(function (e) { seen.hero = e[0].isIntersecting; upd(); }, { threshold: 0.12 }).observe(hero);
+    new IntersectionObserver(function (e) { seen.enroll = e[0].isIntersecting; upd(); }, { threshold: 0.05 }).observe(enroll);
+  }
+})();
+</script>
+</body>
+</html>
